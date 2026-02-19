@@ -1,0 +1,66 @@
+{
+  "name": "open-in-intellij",
+  "displayName": "Open in IntelliJ IDEA",
+  "description": "Open current file or project in IntelliJ IDEA at cursor position",
+  "version": "0.0.1",
+  "publisher": "aurobindoc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aurobindoc/open-in-intellij.git"
+  },
+  "keywords": ["intellij", "idea", "jetbrains", "open", "launch"],
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:open-in-intellij.openFile",
+    "onCommand:open-in-intellij.openProject"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "open-in-intellij.openFile",
+        "title": "Open Current File in IntelliJ IDEA"
+      },
+      {
+        "command": "open-in-intellij.openProject",
+        "title": "Open Project in IntelliJ IDEA"
+      }
+    ],
+    "configuration": {
+      "title": "Open in IntelliJ",
+      "properties": {
+        "openInIntellij.executablePath": {
+          "type": "string",
+          "default": "idea",
+          "description": "Path to the IntelliJ IDEA launcher (e.g. idea or /usr/local/bin/idea). Create via Tools > Create Command-line Launcher in IntelliJ."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.54.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.2.0"
+  }
+}
