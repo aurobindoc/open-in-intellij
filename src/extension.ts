@@ -14,6 +14,12 @@ function getIdeaExecutable(): string {
 	return DEFAULT_IDEA_CMD;
 }
 
+const PROJECT_OPEN_DELAY_MS = 1500;
+
+function delay(ms: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function openInIntellij(args: string[]): Thenable<void> {
 	const ideaCmd = getIdeaExecutable();
 	return new Promise((resolve, reject) => {
@@ -43,8 +49,16 @@ export function activate(context: vscode.ExtensionContext) {
 			}
 			const filePath = editor.document.uri.fsPath;
 			const line = editor.selection.active.line + 1;
-			const args = line > 0 ? ['--line', String(line), filePath] : [filePath];
-			await openInIntellij(args);
+			const folder = vscode.workspace.workspaceFolders?.[0];
+
+			// Open project first so IntelliJ has the project open, then open file at cursor
+			if (folder) {
+				const projectPath = folder.uri.fsPath;
+				await openInIntellij([projectPath]);
+				await delay(PROJECT_OPEN_DELAY_MS);
+			}
+			const fileArgs = line > 0 ? ['--line', String(line), filePath] : [filePath];
+			await openInIntellij(fileArgs);
 		}
 	);
 
